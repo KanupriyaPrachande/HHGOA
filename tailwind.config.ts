@@ -9,8 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        hhgoa: {
+          black: "#011F26",
+          orange: "#FF4500",
+          gold: "#F2C94C",
+          sand: "#F5F5F5",
+          light: "#FFFFFF"
+        }
+      },
+      fontFamily: {
+        anton: ['var(--font-anton)'],
+        space: ['var(--font-space)'],
+      },
+      backgroundImage: {
+        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+        "gradient-conic":
+          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
     },
   },

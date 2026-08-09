@@ -126,61 +126,6 @@ export default function FrameGenerator() {
         ctx.restore();
       };
 
-      if (format === 'PFP') {
-        canvas.width = 1080;
-        canvas.height = 1080;
-        
-        ctx.fillStyle = '#013220'; 
-        ctx.fillRect(0, 0, 1080, 1080);
-        
-        if (bgImage) {
-          const scale = Math.max(1080 / bgImage.width, 1080 / bgImage.height);
-          const x = (1080 - bgImage.width * scale) / 2;
-          const y = (1080 - bgImage.height * scale) / 2;
-          ctx.globalAlpha = 0.4;
-          ctx.drawImage(bgImage, x, y, bgImage.width * scale, bgImage.height * scale);
-          ctx.globalAlpha = 1.0;
-        }
-
-        drawNoise(1080, 1080, 0.05);
-
-        const photoSize = 900;
-        const photoX = (1080 - photoSize) / 2;
-        const photoY = 50;
-
-        ctx.fillStyle = '#D4AF37';
-        ctx.fillRect(photoX + 25, photoY + 25, photoSize, photoSize);
-
-        if (photo) {
-          const size = Math.min(photo.width, photo.height);
-          const startX = (photo.width - size) / 2;
-          const startY = (photo.height - size) / 2;
-          ctx.drawImage(photo, startX, startY, size, size, photoX, photoY, photoSize, photoSize);
-        } else {
-          ctx.fillStyle = '#F4F1EA';
-          ctx.fillRect(photoX, photoY, photoSize, photoSize);
-        }
-
-        ctx.strokeStyle = '#FF6B6B';
-        ctx.lineWidth = 12;
-        ctx.strokeRect(photoX, photoY, photoSize, photoSize);
-
-        ctx.fillStyle = '#D4AF37';
-        ctx.font = '400 240px Anton, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.strokeStyle = '#011F26';
-        ctx.lineWidth = 25;
-        
-        ctx.strokeText('HH GOA', 540, 1020);
-        ctx.fillText('HH GOA', 540, 1020);
-
-        ctx.fillStyle = '#FF6B6B';
-        ctx.font = '400 180px Anton, sans-serif';
-        ctx.strokeText('2026', 540, 1150);
-        ctx.fillText('2026', 540, 1150);
-
-      } else {
         canvas.width = 1080;
         canvas.height = 1350;
 
@@ -255,27 +200,6 @@ export default function FrameGenerator() {
         ctx.lineWidth = 6;
         ctx.strokeText('HACKER HOUSE', titleX, titleY);
 
-        ctx.save();
-        ctx.translate(titleX, titleY + 70);
-        ctx.rotate(-4 * Math.PI / 180);
-        ctx.fillStyle = '#FF6B6B'; 
-        
-        ctx.beginPath();
-        ctx.moveTo(-130, -35);
-        ctx.lineTo(130, -35);
-        ctx.lineTo(110, 0);
-        ctx.lineTo(130, 35);
-        ctx.lineTo(-130, 35);
-        ctx.lineTo(-110, 0);
-        ctx.fill();
-        ctx.strokeStyle = '#011F26';
-        ctx.lineWidth = 4;
-        ctx.stroke();
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 40px sans-serif'; 
-        ctx.fillText('गोवा', 0, 5);
-        ctx.restore();
 
         const photoR = 300;
         const photoCX = 540;
@@ -316,6 +240,29 @@ export default function FrameGenerator() {
         ctx.beginPath();
         ctx.arc(photoCX, photoCY, photoR + 25, 0, Math.PI * 2);
         ctx.stroke();
+
+        // Sub-ribbon "गोवा" (drawn after photo frame to ensure it sits on top)
+        ctx.save();
+        ctx.translate(titleX, titleY + 70);
+        ctx.rotate(-4 * Math.PI / 180);
+        ctx.fillStyle = '#FF6B6B'; 
+        
+        ctx.beginPath();
+        ctx.moveTo(-130, -35);
+        ctx.lineTo(130, -35);
+        ctx.lineTo(110, 0);
+        ctx.lineTo(130, 35);
+        ctx.lineTo(-130, 35);
+        ctx.lineTo(-110, 0);
+        ctx.fill();
+        ctx.strokeStyle = '#011F26';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 40px sans-serif'; 
+        ctx.fillText('गोवा', 0, 5);
+        ctx.restore();
 
         // Corner Badge "HH GOA 2026" - Repositioned even further to avoid overlap
         ctx.save();
@@ -456,7 +403,6 @@ export default function FrameGenerator() {
         ctx.fillText('VERIFIED', 0, -10);
         ctx.fillText('BUILDER', 0, 10);
         ctx.restore();
-      }
     };
 
     render();
@@ -638,7 +584,7 @@ export default function FrameGenerator() {
               <canvas 
                 ref={canvasRef} 
                 className="w-full h-auto max-w-full block"
-                style={{ aspectRatio: format === 'PFP' ? '1/1' : '1080/1350' }}
+                style={{ aspectRatio: '1080/1350' }}
               />
             </div>
           </div>

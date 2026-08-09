@@ -11,9 +11,12 @@ const config: Config = {
       colors: {
         hhgoa: {
           black: "#011F26",
+          green: "#013220",
           orange: "#FF4500",
-          gold: "#F2C94C",
-          sand: "#F5F5F5",
+          gold: "#D4AF37",
+          pink: "#FF6B6B",
+          purple: "#6B4C9A",
+          sand: "#F4F1EA",
           light: "#FFFFFF"
         }
       },

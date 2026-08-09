@@ -23,17 +23,3 @@ body {
   background: #F5F5F5;
 }
 
-/* Custom scrollbar for webkit */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #FF4500;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #011F26;
-}

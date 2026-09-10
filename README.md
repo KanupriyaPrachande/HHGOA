@@ -1,60 +1,131 @@
-# DSA Visualizer
+# ⚡ DS Visualizer
 
-A professional-grade Data Structures and Algorithms Visualizer built with a pure C++ backend and a Vanilla JS/HTML/CSS frontend.
+### Interactive Data Structures & Algorithms Visualizer built with C++17
 
-## Architecture
+DS Visualizer is a web-based platform for learning Data Structures and Algorithms through interactive visualizations.
 
-This project strictly separates algorithm execution from visualization:
+The core algorithms are implemented in **C++17**, exposed through a lightweight HTTP server, and visualized using **HTML, CSS and Vanilla JavaScript**.
 
-- **Backend (C++17)**: Uses `cpp-httplib` for the local HTTP server and `nlohmann/json` for serialization. The backend implements the core algorithm logic. Rather than pausing execution for "live-stepping", the algorithm runs entirely and records every atomic change (comparisons, swaps, overwrites) as a "Step" object. The entire sequence is sent back to the frontend.
-- **Frontend (Vanilla JS)**: A responsive single-page application (SPA) that queries the C++ API (`/api/sort`) and animates the returned step data. The frontend performs zero algorithm computation.
+🔗 **Live Demo:** https://ds-visualizer-30pf.onrender.com/
 
-## Build and Run Instructions (Windows)
+---
 
-> [!WARNING]
-> **Compiler Requirements:** This project uses modern C++ standard library features (`<thread>`, `<mutex>`) which are broken or missing in older MinGW distributions (e.g., GCC 6.3.0). You must use a modern compiler such as **GCC 8+ (with POSIX threads enabled)**, **MSYS2 MinGW-w64**, or **MSVC (Visual Studio)**.
+## 🖥️ Preview
 
-This project requires zero external package managers. The dependencies (`httplib.h` and `json.hpp`) are vendored in the `include/` directory.
+<p align="center">
+  <img src="https://image.thum.io/get/width/1200/crop/700/https://ds-visualizer-30pf.onrender.com/" alt="DS Visualizer Preview">
+</p>
 
-### Method 1: Using the provided build script
-If you have a modern `g++` in your system PATH, you can build and run the server with a single click:
-1. Double-click `build.bat` in the project root.
-2. The script will compile the code and start the server automatically.
+---
 
-### Method 2: Manual g++ command
-Run this from the project root:
+## 🚀 Features
+
+- 🔄 Sorting — Bubble, Selection, Insertion, Merge, Quick & Heap
+- 🔍 Searching — Linear & Binary Search
+- 📦 Arrays — Insert, Delete, Traverse & Two Pointers
+- 🔗 Linked Lists — Insert & Reverse
+- 📚 Stacks & Queues
+- 🌳 Binary Search Trees
+- 🕸️ Graph BFS
+- 🌙 Dark / Light Theme
+- ⚡ Interactive visualizations
+
+---
+
+## 🛠️ Tech Stack
+
+### Backend
+- C++17
+- cpp-httplib
+- nlohmann/json
+- CMake
+- GCC
+
+### Frontend
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Fetch API
+
+### Deployment
+- Docker
+- Render
+
+---
+
+## 🏗️ Architecture
+
+```text
+Browser
+   ↓
+HTML / CSS / JavaScript
+   ↓
+HTTP API
+   ↓
+C++17 Backend
+   ↓
+DSA Algorithms
+   ↓
+JSON Response
+   ↓
+Interactive Visualization
+```
+
+The **C++ backend performs the actual algorithm execution**, while JavaScript handles the visualization.
+
+---
+
+## 💻 C++ Concepts Used
+
+- STL `vector`
+- Functions & modular programming
+- Header files
+- Lambda functions
+- JSON serialization
+- HTTP server programming
+- Random number generation
+- CMake build system
+- Multithreading support
+
+---
+
+## 📂 Project Structure
+
+```text
+DS_VISUALIZER/
+├── include/
+├── src/
+│   ├── algorithms/
+│   └── main.cpp
+├── public/
+│   ├── css/
+│   └── js/
+├── CMakeLists.txt
+├── Dockerfile
+└── README.md
+```
+
+---
+
+## ▶️ Run Locally
+
 ```bash
-g++ -std=c++17 src/main.cpp -I include -o dsa_visualizer.exe -lws2_32 -static -static-libgcc -static-libstdc++
-./dsa_visualizer.exe
+git clone https://github.com/KanupriyaPrachande/DS_VISUALIZER.git
+cd DS_VISUALIZER
+
+cmake -S . -B build
+cmake --build build
 ```
 
-### Method 3: CMake
-```bash
-mkdir build
-cd build
-cmake ..
-cmake --build .
+Run the generated executable and open:
+
+```text
+http://localhost:8080
 ```
 
-Once the server is running, open [http://localhost:8080](http://localhost:8080) in your web browser.
+---
 
-## API Structure
+## 👩‍💻 Author
 
-Example: `GET /api/sort?algo=quicksort&size=20`
+**Kanupriya Prachande**
 
-Returns:
-```json
-{
-  "algorithm": "Quick Sort",
-  "time_complexity": "O(N log N)",
-  "space_complexity": "O(log N)",
-  "steps": [
-    {
-      "array": [30, 15, 80, 45],
-      "compare": [0, 3],
-      "swap": [],
-      "overwrite": []
-    }
-  ]
-}
-```

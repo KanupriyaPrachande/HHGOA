@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include "../include/httplib.h"
 #define JSON_HAS_CPP_14 1
 #include "../include/json.hpp"
@@ -192,8 +193,17 @@ int main() {
         res.set_content(result.dump(), "application/json");
     });
 
-    std::cout << "Starting DSA Visualizer Server at http://localhost:8080/" << std::endl;
-    svr.listen("0.0.0.0", 8080);
+    int port = 8080;
 
+    if (const char* env_port = std::getenv("PORT")) {
+        port = std::stoi(env_port);
+    }
+
+    std::cout << "Starting DSA Visualizer Server on port " << port << std::endl;
+
+
+    svr.listen("0.0.0.0", port);
+    
     return 0;
-}
+
+    }

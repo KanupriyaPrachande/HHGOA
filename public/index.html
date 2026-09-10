@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Visualizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo" onclick="app.loadRoute('dashboard')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+            DS Visualizer
+        </div>
+        <div class="nav-center-links">
+            <a href="#" onclick="app.loadRoute('dashboard')">Features</a>
+            <a href="#" onclick="document.getElementById('modules-grid').scrollIntoView({behavior: 'smooth'})">Data Structures</a>
+            <a href="#" class="active" onclick="app.loadRoute('dashboard')">Dashboard</a>
+        </div>
+        <div class="nav-right">
+            <button class="icon-btn" title="Toggle Theme">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+            <a href="https://github.com/KanupriyaPrachande" target="_blank" class="icon-btn" title="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="app-root"></main>
+
+    <!-- Dashboard Template -->
+    <template id="tpl-dashboard">
+        <div class="view-enter">
+            <!-- Hero Section exactly like the requested UI -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Data Structure<br>Visualizer</h1>
+                    <p>Interactive tool for learning and understanding data structures through visual animations and step-by-step operations.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-github" onclick="window.open('https://github.com/KanupriyaPrachande', '_blank')">
+                            View on GitHub 
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        </button>
+                        <button class="btn-start" onclick="document.getElementById('modules-grid').scrollIntoView({behavior: 'smooth'})">
+                            Start Learning &rarr;
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="mockup-window">
+                        <div class="mockup-header">
+                            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                            <span style="margin-left:10px; font-size:10px; color:#9ca3af;">Data Structure Visualizer</span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="mockup-sidebar">
+                                <div class="mockup-item"></div>
+                                <div class="mockup-item active"></div>
+                                <div class="mockup-item short"></div>
+                                <div class="mockup-item"></div>
+                            </div>
+                            <div class="mockup-content">
+                                <!-- Tree visualization mock -->
+                                <div class="m-node" style="top:20px;"></div>
+                                <div class="m-line" style="top:45px; left:30%; width:20%; transform:rotate(30deg);"></div>
+                                <div class="m-line" style="top:45px; right:30%; width:20%; transform:rotate(-30deg);"></div>
+                                <div class="m-node active" style="top:80px; left:25%;"></div>
+                                <div class="m-node" style="top:80px; right:25%;"></div>
+                                <div class="m-line" style="top:105px; left:15%; width:15%; transform:rotate(40deg);"></div>
+                                <div class="m-line" style="top:105px; left:35%; width:15%; transform:rotate(-40deg);"></div>
+                                <div class="m-node" style="top:140px; left:10%;"></div>
+                                <div class="m-node" style="top:140px; left:40%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Modules Grid -->
+            <section class="dashboard-section" id="modules-grid">
+                <h2 class="section-title">Explore Modules</h2>
+                <div class="card-grid">
+                    <div class="module-card" onclick="app.loadRoute('sorting')">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"></path><path d="M12 8v8"></path><path d="M8 12v4"></path><path d="M16 10v6"></path></svg>
+                            </div>
+                            <span class="card-stats">6 Algos</span>
+                        </div>
+                        <h3>Sorting</h3>
+                        <p>Visualize Bubble, Selection, Insertion, Merge, Quick, and Heap Sort.</p>
+                    </div>
+
+                    <div class="module-card" onclick="app.loadRoute('searching')">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            </div>
+                            <span class="card-stats">2 Algos</span>
+                        </div>
+                        <h3>Searching</h3>
+                        <p>Step through Linear and Binary search visually.</p>
+                    </div>
+
+                    <div class="module-card" onclick="app.loadRoute('arrays')">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+                            </div>
+                            <span class="card-stats">4 Ops</span>
+                        </div>
+                        <h3>Arrays</h3>
+                        <p>Insert, delete, and traverse array elements.</p>
+                    </div>
+
+                    <div class="module-card" onclick="app.loadRoute('linkedlists')">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 1 1 0 10h-2"></path><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                            </div>
+                            <span class="card-stats">2 Ops</span>
+                        </div>
+                        <h3>Linked Lists</h3>
+                        <p>Singly linked list insertion and reversal operations.</p>
+                    </div>
+
+                    <div class="module-card" onclick="app.loadRoute('stacks')">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="16" width="16" height="4"></rect><rect x="4" y="10" width="16" height="4"></rect><rect x="4" y="4" width="16" height="4"></rect></svg>
+                            </div>
+                            <span class="card-stats">LIFO</span>
+                        </div>
+                        <h3>Stacks</h3>
+                        <p>Visualize Push and Pop operations conceptually.</p>
+                    </div>
+
+                    <div class="module-card" onclick="app.loadRoute('queues')">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="2" ry="2"></rect><path d="M22 12h-4"></path><path d="M6 12H2"></path></svg>
+                            </div>
+                            <span class="card-stats">FIFO</span>
+                        </div>
+                        <h3>Queues</h3>
+                        <p>Visualize Enqueue and Dequeue operations conceptually.</p>
+                    </div>
+
+                    <div class="module-card" onclick="app.loadRoute('trees')">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"></circle><circle cx="6" cy="16" r="3"></circle><circle cx="18" cy="16" r="3"></circle><line x1="10.5" y1="7.5" x2="7.5" y2="13.5"></line><line x1="13.5" y1="7.5" x2="16.5" y2="13.5"></line></svg>
+                            </div>
+                            <span class="card-stats">Hierarchical</span>
+                        </div>
+                        <h3>Trees</h3>
+                        <p>Visualize Binary Search Tree construction step-by-step.</p>
+                    </div>
+
+                    <div class="module-card" onclick="app.loadRoute('graphs')">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                            </div>
+                            <span class="card-stats">Network</span>
+                        </div>
+                        <h3>Graphs</h3>
+                        <p>Explore Graph Breadth-First Search (BFS) traversals.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <!-- Generic Learning Module Template (Will be injected & configured by JS) -->
+    <template id="tpl-learning-module">
+        <div class="module-view view-enter">
+            <div class="learning-layout">
+                <!-- Left Main Content -->
+                <div class="main-content">
+                    <div class="module-header">
+                        <div class="module-title">
+                            <h2 id="lm-title">Module Title</h2>
+                            <div class="badges">
+                                <span class="badge" id="lm-time-complexity">Time: O(?)</span>
+                                <span class="badge" id="lm-space-complexity">Space: O(?)</span>
+                                <span class="badge" id="lm-stable" style="display:none;">Stable: Yes</span>
+                                <span class="badge" id="lm-inplace" style="display:none;">In-Place: Yes</span>
+                            </div>
+                        </div>
+                        <div class="controls" id="lm-controls">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <div class="visualizer-card">
+                        <div class="visualizer-container" id="visualizer-container">
+                            <!-- Visual elements go here -->
+                        </div>
+                        <div class="live-stats" id="lm-live-stats">
+                            <!-- Live stats injected here -->
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg> How It Works</h3>
+                        <div class="info-content" id="lm-how-it-works">
+                            Select an algorithm to see its explanation.
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Real World Applications</h3>
+                        <div class="info-content" id="lm-applications">
+                            <!-- Injected -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Panel -->
+                <div class="side-panel">
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span>C++ Implementation</span>
+                            <button id="btn-copy-code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy</button>
+                        </div>
+                        <pre class="code-content"><code id="lm-cpp-code">// Select an algorithm</code></pre>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Interview Corner</h3>
+                        <div class="accordion" id="lm-interview-corner">
+                            <!-- Injected -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    
+    <template id="tpl-about">
+        <div class="dashboard view-enter">
+            <section class="hero">
+                <h1>About DSA Visualizer</h1>
+                <p>An interactive platform designed to make Data Structures and Algorithms easier to understand through visual execution, step-by-step explanations, and C++ implementations.</p>
+            </section>
+        </div>
+    </template>
+
+    <div id="toast-container"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/sorting.js"></script>
+    <script src="js/searching.js"></script>
+    <script src="js/arrays.js"></script>
+    <script src="js/linkedlists.js"></script>
+    <script src="js/stacks.js"></script>
+    <script src="js/queues.js"></script>
+    <script src="js/trees.js"></script>
+    <script src="js/graphs.js"></script>
+</body>
+</html>
